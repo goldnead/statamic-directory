@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-11-30
 
 ### Fixed
 
@@ -10,6 +10,11 @@
 - A rebuild that cannot be queued is reported as failed in the CP toast and in the command output, instead of failing silently.
 - Invalid `directory:search` tag parameters are logged as a warning; the tag still renders no results.
 - A profile update whose entry save is vetoed by an `EntrySaving` listener answers `422` instead of returning the unsaved data as a success.
+
+### Upgrading
+
+- Minor, not patch: `php artisan directory:rebuild` now exits with code 1 when an entry cannot be projected (`errors` greater than 0) or when `--prune` is refused, where it used to exit 0. Scripts or CI jobs that read exit 0 as success will see a failure. Check them before deploying.
+- No migration, no new config key, Control Panel bundle unchanged. The two new language strings (`directory::cp.rebuild_failed`, `directory::messages.save_rejected`) are added to `lang/de` and `lang/en`.
 
 ## 0.2.1 — 2026-11-16
 
